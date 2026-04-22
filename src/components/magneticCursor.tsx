@@ -1,17 +1,9 @@
 'use client';
-import { useRef, useEffect, useState, useCallback, ReactNode } from 'react';
+import { useRef, useEffect, useState, useCallback} from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import type { MagneticProps } from "../utils/interface";
 
-interface MagneticProps {
-  magneticDistance?: number;
-  strength?: number;
-  stiffness?: number;
-  damping?: number;
-  children: ReactNode | ((isHovering: boolean) => ReactNode);
-}
-
-function Magnetic({
+export default function Magnetic({
   magneticDistance = 200,
   strength = 0.9,
   stiffness = 80,
@@ -61,32 +53,5 @@ function Magnetic({
     >
       {typeof children === 'function' ? children(isHovering) : children}
     </motion.div>
-  );
-}
-
-export default function MagneticCursor() {
-  return (
-    <div className='grid place-items-center h-full'>
-      <Magnetic>
-        {(hovering) => (
-          <button
-            onClick={() => alert('clicked!')}
-            className={cn(
-              `
-              w-36 h-36 border-red-500 border rounded-full text-xs tracking-widest uppercase font-semibold 
-              cursor-pointer transition-all duration-400 outline-none
-            
-            `,
-              hovering
-                ? 'shadow-[0_0_60px_rgba(255,140,120,0.45),0_0_120px_rgba(255,140,120,0.15)]'
-                : 'shadow-[0_4px_28px_rgba(255,140,120,0.22)]',
-              hovering && 'scale-105 bg-red-500 text-white'
-            )}
-          >
-            ENTER
-          </button>
-        )}
-      </Magnetic>
-    </div>
   );
 }

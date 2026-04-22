@@ -1,0 +1,7 @@
+#quotes::before{
+    content: "''";
+    font-size: 10vw;
+    position: absolute;
+    top:70%;
+    transform: scale(-1, -1);
+}
